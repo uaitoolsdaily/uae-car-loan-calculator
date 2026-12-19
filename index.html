@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Car Loan EMI Calculator: Monthly Instalment (Free)</title>
+<meta name="description" content="Free UAE car loan calculator. Enter the car price, down payment, interest rate and years to see your monthly instalment and total interest. Flat or reducing rate.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/ar.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is the EMI on a AED 100,000 car in the UAE?","acceptedAnswer":{"@type":"Answer","text":"With 20% down, a 5% reducing rate and 5 years, the instalment is about AED 1,509.70."}},{"@type":"Question","name":"Do UAE banks quote flat or reducing rates?","acceptedAnswer":{"@type":"Answer","text":"Many quote flat rates. A flat rate is much higher in real terms. Use the flat rate converter page to see the true rate."}},{"@type":"Question","name":"What is the maximum car loan term in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Typically up to 60 months (5 years), depending on the bank."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Car Loan Calculators</a><a class="lang" href="ar.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Car Loan EMI Calculator</h1>
+<p class="lead">Work out your monthly car loan instalment and the total interest. Works with flat and reducing rates.</p>
+<form id="f" class="card" novalidate>
+  <label for="price">Car price (AED)</label>
+  <input id="price" name="price" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100000">
+  <label for="down">Down payment (%)</label>
+  <input id="down" name="down" type="number" min="0" step="any" inputmode="decimal" placeholder="20" value="20">
+  <label for="rate">Interest rate per year (%)</label>
+  <input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" placeholder="5" value="5">
+  <label for="years">Loan term (years)</label>
+  <input id="years" name="years" type="number" min="0" step="any" inputmode="decimal" placeholder="5" value="5">
+  <label for="type">Rate type</label>
+  <select id="type" name="type"><option value="reducing">Reducing balance</option><option value="flat">Flat rate</option></select>
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimate only.</strong> This is not financial advice or a bank offer. Your bank sets the real rate, fees and rules. Defaults reflect typical UAE rules (up to 60 months, 20% down on new cars, total debt payments up to 50% of salary) and can change, so confirm with your bank or the Central Bank.</div>
+<h2>How the car loan instalment is calculated</h2><ul><li><strong>Reducing balance:</strong> EMI = P × r ÷ (1 − (1 + r)<sup>−n</sup>), where P is the loan, r is the monthly rate and n the number of months.</li><li><strong>Flat rate:</strong> interest is charged on the full loan for the whole term: EMI = (P + P × rate × years) ÷ months. A flat rate costs more than the same number as a reducing rate.</li><li><strong>Down payment:</strong> UAE banks commonly require at least 20% on a new car.</li></ul><p>Example: a AED 100,000 car, 20% down, 5% reducing rate over 5 years gives a loan of AED 80,000 and an instalment of about <strong>AED 1,509.70</strong>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How much is the EMI on a AED 100,000 car in the UAE?</summary><p>With 20% down, a 5% reducing rate and 5 years, the instalment is about AED 1,509.70.</p></details>
+<details><summary>Do UAE banks quote flat or reducing rates?</summary><p>Many quote flat rates. A flat rate is much higher in real terms. Use the flat rate converter page to see the true rate.</p></details>
+<details><summary>What is the maximum car loan term in the UAE?</summary><p>Typically up to 60 months (5 years), depending on the bank.</p></details>
+<h2>More calculators</h2>
+<ul><li><a href="./">Car loan EMI calculator</a></li><li><a href="car-loan-affordability.html">How much car can I afford</a></li><li><a href="flat-rate-to-reducing-rate.html">Flat rate to reducing rate</a></li><li><a href="examples.html">Examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Car Loan Calculators · <a href="privacy.html">Privacy</a> · Not financial advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function emi(P,a,n){return a===0?P/n:P*(a/1200)/(1-Math.pow(1+a/1200,-n));}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var p=parseFloat(f.price.value),d=parseFloat(f.down.value),r=parseFloat(f.rate.value),y=parseFloat(f.years.value),flat=f.type.value==="flat";
+if(!(p>0)||isNaN(d)||d<0||d>=100||isNaN(r)||r<0||!(y>0)||y>10)return fail("Please enter a valid price, down payment, rate and years.");
+var loan=p*(1-d/100),n=Math.round(y*12),m=flat?(loan+loan*r/100*y)/n:emi(loan,r,n),tot=m*n;
+show('<div>Monthly instalment</div><div class="big">'+money(m)+'</div><table><tr><td>Loan amount</td><td>'+money(loan)+'</td></tr><tr><td>Down payment</td><td>'+money(p-loan)+'</td></tr><tr><td>Number of instalments</td><td>'+n+'</td></tr><tr><td>Total interest</td><td>'+money(tot-loan)+'</td></tr><tr><td>Total repaid to the bank</td><td>'+money(tot)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

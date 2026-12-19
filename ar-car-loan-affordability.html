@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كم سيارة أستطيع شراءها في الإمارات؟ حاسبة حسب الراتب</title>
+<meta name="description" content="حاسبة مجانية لمعرفة أقصى سعر سيارة يمكنك تمويله حسب راتبك والتزاماتك ونسبة الفائدة والمدة.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/ar-car-loan-affordability.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/ar-car-loan-affordability.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/car-loan-affordability.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ما نسبة عبء الدين؟","acceptedAnswer":{"@type":"Answer","text":"حصة دخلك الشهري التي تذهب لسداد الديون. تحددها القواعد بحوالي 50% من الراتب."}},{"@type":"Question","name":"هل يعتمد البنك الراتب الأساسي أم الإجمالي؟","acceptedAnswer":{"@type":"Answer","text":"يختلف حسب البنك. بعضها يعتمد الإجمالي مع البدلات وبعضها رقمًا أقل."}},{"@type":"Question","name":"هل أصرف الحد الأقصى؟","acceptedAnswer":{"@type":"Answer","text":"لا. السقف هو ما قد يسمح به البنك وليس ما هو مريح. كثيرون يختارون قسطًا أقل بكثير."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="ar.html">حاسبات السيارات والقروض في الإمارات</a><a class="lang" href="car-loan-affordability.html">English</a></div></header>
+<main class="wrap">
+<h1>كم سيارة أستطيع شراءها في الإمارات؟</h1>
+<p class="lead">أدخل راتبك والتزاماتك لتعرف أقصى مبلغ يمكنك اقتراضه وسعر السيارة المناسب.</p>
+<form id="f" class="card" novalidate>
+  <label for="salary">الراتب الشهري الإجمالي (درهم)</label>
+  <input id="salary" name="salary" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 12000">
+  <label for="debts">أقساط ديون حالية شهريًا (درهم)</label>
+  <input id="debts" name="debts" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="dbr">الحد الأقصى للأقساط من الراتب (%)</label>
+  <input id="dbr" name="dbr" type="number" min="0" step="any" inputmode="decimal" placeholder="50" value="50">
+  <label for="rate">نسبة الفائدة السنوية المتناقصة (%)</label>
+  <input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" placeholder="5" value="5">
+  <label for="years">المدة (سنوات)</label>
+  <input id="years" name="years" type="number" min="0" step="any" inputmode="decimal" placeholder="5" value="5">
+  <label for="down">الدفعة الأولى (%)</label>
+  <input id="down" name="down" type="number" min="0" step="any" inputmode="decimal" placeholder="20" value="20">
+  <button type="submit">احسب</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>تقدير فقط.</strong> ليس نصيحة مالية ولا عرضًا من بنك. البنك يحدد النسبة والرسوم والشروط الفعلية. الافتراضات تعكس القواعد الشائعة في الإمارات (حتى 60 شهرًا، دفعة أولى 20% للسيارات الجديدة، وأقساط الديون حتى 50% من الراتب) وقد تتغير، فتأكد من بنكك أو المصرف المركزي.</div>
+<h2>كيف تعمل الحاسبة</h2><ul><li>تحدد البنوك في الإمارات عمومًا مجموع أقساط الديون الشهرية، بما فيها قسط السيارة الجديد، بحوالي <strong>50% من الراتب</strong> (نسبة عبء الدين).</li><li>أقصى قسط = الراتب × 50% − أقساط الديون الحالية.</li><li>أقصى تمويل هو المبلغ الذي يسدده ذلك القسط خلال مدتك، وسعر السيارة يضيف الدفعة الأولى.</li></ul><p>مثال: راتب 12,000 درهم بلا ديون وفائدة 5% لمدة 5 سنوات ودفعة أولى 20%: أقصى قسط 6,000 درهم وأقصى تمويل حوالي 317,944 درهم. عادة توافق البنوك على أقل، فاعتبره سقفًا.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>ما نسبة عبء الدين؟</summary><p>حصة دخلك الشهري التي تذهب لسداد الديون. تحددها القواعد بحوالي 50% من الراتب.</p></details>
+<details><summary>هل يعتمد البنك الراتب الأساسي أم الإجمالي؟</summary><p>يختلف حسب البنك. بعضها يعتمد الإجمالي مع البدلات وبعضها رقمًا أقل.</p></details>
+<details><summary>هل أصرف الحد الأقصى؟</summary><p>لا. السقف هو ما قد يسمح به البنك وليس ما هو مريح. كثيرون يختارون قسطًا أقل بكثير.</p></details>
+<h2>حاسبات أخرى</h2>
+<ul><li><a href="ar.html">حاسبة قسط السيارة</a></li><li><a href="ar-car-loan-affordability.html">كم سيارة أستطيع شراءها</a></li><li><a href="ar-flat-rate-to-reducing-rate.html">تحويل الفائدة الثابتة</a></li><li><a href="ar-examples.html">أمثلة</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/ar.html">حاسبات ضريبة القيمة المضافة والرسوم العقارية وضريبة الشركات</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/ar.html">حاسبة مكافأة نهاية الخدمة</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/ar.html">نماذج رسائل وقوائم مراجعة للمقيمين في الإمارات</a></li></ul>
+</main>
+<footer><div class="wrap">© حاسبات السيارات والقروض في الإمارات · <a href="privacy.html">الخصوصية</a> · ليست نصيحة مالية.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" درهم";}
+function emi(P,a,n){return a===0?P/n:P*(a/1200)/(1-Math.pow(1+a/1200,-n));}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var s=parseFloat(f.salary.value),db=parseFloat(f.debts.value)||0,dbr=parseFloat(f.dbr.value),r=parseFloat(f.rate.value),y=parseFloat(f.years.value),d=parseFloat(f.down.value);
+if(!(s>0)||isNaN(dbr)||dbr<=0||dbr>100||isNaN(r)||r<0||!(y>0)||y>10||isNaN(d)||d<0||d>=100)return fail("أدخل راتبًا ونسب ومدة صحيحة.");
+var maxm=Math.max(s*dbr/100-db,0),n=Math.round(y*12),loan=r===0?maxm*n:maxm*(1-Math.pow(1+r/1200,-n))/(r/1200),price=loan/(1-d/100);
+if(maxm<=0)return show('<p>التزاماتك الحالية تستهلك النسبة المسموحة كلها، فلا يوجد قسط متاح لسيارة جديدة.</p>');
+show('<div>أقصى سعر سيارة تقريبي</div><div class="big">'+money(price)+'</div><table><tr><td>أقصى قسط شهري</td><td>'+money(maxm)+'</td></tr><tr><td>أقصى مبلغ تمويل</td><td>'+money(loan)+'</td></tr><tr><td>الدفعة الأولى</td><td>'+money(price-loan)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

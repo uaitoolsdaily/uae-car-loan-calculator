@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much Car Can I Afford in the UAE? Salary-Based Calculator</title>
+<meta name="description" content="Free UAE car affordability calculator. See the maximum car price you can finance from your salary, existing debts, rate and term.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/car-loan-affordability.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/car-loan-affordability.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/ar-car-loan-affordability.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the debt burden ratio?","acceptedAnswer":{"@type":"Answer","text":"The share of your monthly income that goes to debt repayments. UAE rules cap it at about 50% of salary."}},{"@type":"Question","name":"Do banks use basic or total salary?","acceptedAnswer":{"@type":"Answer","text":"It depends on the bank. Many use total salary with allowances, others use a lower figure."}},{"@type":"Question","name":"Should I spend the maximum?","acceptedAnswer":{"@type":"Answer","text":"No. The ceiling is what a bank may allow, not what is comfortable. Many people aim for a car instalment well below it."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Car Loan Calculators</a><a class="lang" href="ar-car-loan-affordability.html">العربية</a></div></header>
+<main class="wrap">
+<h1>How Much Car Can I Afford in the UAE?</h1>
+<p class="lead">Enter your salary and current debts to see the most you could borrow and the car price that fits.</p>
+<form id="f" class="card" novalidate>
+  <label for="salary">Total monthly salary (AED)</label>
+  <input id="salary" name="salary" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 12000">
+  <label for="debts">Existing monthly debt payments (AED)</label>
+  <input id="debts" name="debts" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="dbr">Maximum debt payments share of salary (%)</label>
+  <input id="dbr" name="dbr" type="number" min="0" step="any" inputmode="decimal" placeholder="50" value="50">
+  <label for="rate">Reducing interest rate per year (%)</label>
+  <input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" placeholder="5" value="5">
+  <label for="years">Loan term (years)</label>
+  <input id="years" name="years" type="number" min="0" step="any" inputmode="decimal" placeholder="5" value="5">
+  <label for="down">Down payment (%)</label>
+  <input id="down" name="down" type="number" min="0" step="any" inputmode="decimal" placeholder="20" value="20">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimate only.</strong> This is not financial advice or a bank offer. Your bank sets the real rate, fees and rules. Defaults reflect typical UAE rules (up to 60 months, 20% down on new cars, total debt payments up to 50% of salary) and can change, so confirm with your bank or the Central Bank.</div>
+<h2>How it works</h2><ul><li>UAE banks generally limit total monthly debt payments, including the new car loan, to about <strong>50% of your salary</strong> (the debt burden ratio).</li><li>Maximum instalment = salary × 50% − existing debt payments.</li><li>The maximum loan is the amount that instalment can repay over your term, and the car price adds your down payment.</li></ul><p>Example: salary AED 12,000, no other debts, 5%, 5 years, 20% down: maximum instalment AED 6,000, loan about AED 317,944. Banks usually approve far less, so treat this as a ceiling.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the debt burden ratio?</summary><p>The share of your monthly income that goes to debt repayments. UAE rules cap it at about 50% of salary.</p></details>
+<details><summary>Do banks use basic or total salary?</summary><p>It depends on the bank. Many use total salary with allowances, others use a lower figure.</p></details>
+<details><summary>Should I spend the maximum?</summary><p>No. The ceiling is what a bank may allow, not what is comfortable. Many people aim for a car instalment well below it.</p></details>
+<h2>More calculators</h2>
+<ul><li><a href="./">Car loan EMI calculator</a></li><li><a href="car-loan-affordability.html">How much car can I afford</a></li><li><a href="flat-rate-to-reducing-rate.html">Flat rate to reducing rate</a></li><li><a href="examples.html">Examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Car Loan Calculators · <a href="privacy.html">Privacy</a> · Not financial advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function emi(P,a,n){return a===0?P/n:P*(a/1200)/(1-Math.pow(1+a/1200,-n));}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var s=parseFloat(f.salary.value),db=parseFloat(f.debts.value)||0,dbr=parseFloat(f.dbr.value),r=parseFloat(f.rate.value),y=parseFloat(f.years.value),d=parseFloat(f.down.value);
+if(!(s>0)||isNaN(dbr)||dbr<=0||dbr>100||isNaN(r)||r<0||!(y>0)||y>10||isNaN(d)||d<0||d>=100)return fail("Please enter a valid salary, rates and term.");
+var maxm=Math.max(s*dbr/100-db,0),n=Math.round(y*12),loan=r===0?maxm*n:maxm*(1-Math.pow(1+r/1200,-n))/(r/1200),price=loan/(1-d/100);
+if(maxm<=0)return show('<p>Your current debts already use the whole allowed share of your salary, so there is no room for a new car instalment.</p>');
+show('<div>Estimated maximum car price</div><div class="big">'+money(price)+'</div><table><tr><td>Maximum monthly instalment</td><td>'+money(maxm)+'</td></tr><tr><td>Maximum loan</td><td>'+money(loan)+'</td></tr><tr><td>Down payment</td><td>'+money(price-loan)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>
